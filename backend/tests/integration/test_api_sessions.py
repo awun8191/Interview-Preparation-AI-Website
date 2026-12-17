@@ -285,11 +285,11 @@ def test_evaluate_session_missing_scenario_prompt_returns_422(client: TestClient
 
 
 def test_evaluate_session_jev_gateway_failure_returns_503(client: TestClient) -> None:
-    """Verify Jev System One gateway failure returns 503 TYPESAFE_UNAVAILABLE."""
+    """Verify judge gateway failure returns 503 PROVIDER_UNAVAILABLE."""
 
     class FailingJevGateway:
         async def evaluate_questions(self, _state: object, _questions: object) -> object:
-            raise RuntimeError("TypeSafe AI Jev System One network timeout.")
+            raise RuntimeError("Gemini judge network timeout.")
 
     app.dependency_overrides[get_jev_gateway] = lambda: FailingJevGateway()
 
@@ -302,12 +302,9 @@ def test_evaluate_session_jev_gateway_failure_returns_503(client: TestClient) ->
 
     assert response.status_code == 503
     data = response.json()
-    assert data["error"]["code"] == ErrorCode.TYPESAFE_UNAVAILABLE.value
+    assert data["error"]["code"] == ErrorCode.PROVIDER_UNAVAILABLE.value
     assert data["error"]["retryable"] is True
-    assert (
-        "TypeSafe AI Jev System One evaluation failed" in data["error"]["message"]
-        or "TypeSafe AI Jev evaluation failed" in data["error"]["message"]
-    )
+    assert "Gemini judge evaluation failed" in data["error"]["message"]
 
 
 def test_evaluate_session_groq_gateway_failure_returns_502(client: TestClient) -> None:

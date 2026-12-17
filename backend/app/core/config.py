@@ -27,14 +27,12 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-1.5-flash"
 
+    # Gemini Rubric Evaluation (judgment model)
+    GEMINI_JUDGE_MODEL: str = "gemini-3.5-flash-lite"
+
     # Groq Whisper STT
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "whisper-large-v3"
-
-    # TypeSafe AI Jev System One
-    TYPESAFE_API_KEY: str = ""
-    TYPESAFE_MODEL: str = "jev-latest"
-    TYPESAFE_API_URL: str = "https://api.typesafe.ai/v1/systemone"
 
     # Firebase Firestore
     FIREBASE_PROJECT_ID: str = "theplan-9311e"

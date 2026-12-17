@@ -1,6 +1,11 @@
 # Agent session state, local plans, and learned preferences
 .commandcode/
 
+# Local environment files
+.env
+.env.*
+!.env.example
+
 # Logs
 *.log
 firebase-debug.log

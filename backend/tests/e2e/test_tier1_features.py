@@ -42,7 +42,7 @@ def test_tier1_health_liveness(client: TestClient) -> None:
     assert "environment" in data
 
     services = data.get("services", {})
-    for expected_svc in ("gemini", "groq", "typesafe", "firestore"):
+    for expected_svc in ("gemini", "groq", "gemini_judge", "firestore"):
         assert expected_svc in services
         assert services[expected_svc] in ("healthy", "unconfigured")
 

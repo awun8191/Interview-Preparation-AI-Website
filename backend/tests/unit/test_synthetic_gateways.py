@@ -340,7 +340,6 @@ def test_gateway_dependencies_inject_synthetic_by_default() -> None:
         _env_file=None,
         GEMINI_API_KEY="",
         GROQ_API_KEY="",
-        TYPESAFE_API_KEY="",
         FIREBASE_CREDENTIALS_PATH=None,
         FIRESTORE_EMULATOR_HOST=None,
         USE_SYNTHETIC_GATEWAYS=False,
@@ -364,7 +363,6 @@ def test_gateway_dependencies_with_use_synthetic_flag() -> None:
     synthetic_settings = Settings(
         GEMINI_API_KEY="dummy_gemini_key",
         GROQ_API_KEY="dummy_groq_key",
-        TYPESAFE_API_KEY="dummy_typesafe_key",
         USE_SYNTHETIC_GATEWAYS=True,
     )
 

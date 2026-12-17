@@ -13,6 +13,7 @@ from fastapi import Depends
 from app.core.config import Settings, get_settings
 from app.gateways.firestore import FirestoreGateway
 from app.gateways.gemini import GeminiGateway
+from app.gateways.gemini_jev import GeminiJevGateway
 from app.gateways.groq import GroqGateway
 from app.gateways.protocols import (
     FirestoreGatewayProtocol,
@@ -26,7 +27,6 @@ from app.gateways.synthetic import (
     SyntheticGroqGateway,
     SyntheticJevGateway,
 )
-from app.gateways.typesafe import TypeSafeGateway
 
 logger = logging.getLogger(__name__)
 
@@ -65,11 +65,11 @@ def get_groq_gateway(
 def get_jev_gateway(
     settings: Annotated[Settings | None, Depends(get_settings)] = None,
 ) -> JevGatewayProtocol:
-    """Provide TypeSafe AI Jev gateway, falling back to synthetic if unconfigured or requested."""
+    """Provide Gemini rubric gateway, falling back to synthetic if unconfigured or requested."""
     cfg = settings or get_settings()
-    if cfg.USE_SYNTHETIC_GATEWAYS or not cfg.TYPESAFE_API_KEY.strip():
+    if cfg.USE_SYNTHETIC_GATEWAYS or not cfg.GEMINI_API_KEY.strip():
         return _synthetic_jev_instance
-    return TypeSafeGateway(settings=cfg)
+    return GeminiJevGateway(settings=cfg)
 
 
 def _has_firestore_credentials(settings: Settings) -> bool:

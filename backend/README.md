@@ -1,7 +1,7 @@
 # The-Plan-Software Backend
 
 FastAPI service for the communication coaching engine (Gemini scenarios, Groq Whisper STT,
-TypeSafe Jev evaluation, deterministic scoring, Firestore persistence).
+Gemini rubric evaluation, deterministic scoring, Firestore persistence).
 
 ## Local development
 
@@ -42,8 +42,9 @@ uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
   gcloud run services update the-plan-api --region us-central1 --update-env-vars KEY=value
   ```
 
-  Provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, `TYPESAFE_API_KEY`) are currently plain env
-  vars. Moving them to Secret Manager is worthwhile hardening.
+  Provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`) are currently plain env vars. The judgment
+  model uses `GEMINI_JUDGE_MODEL` (default `gemini-3.5-flash-lite`). Moving keys to Secret
+  Manager is worthwhile hardening.
 - **CORS:** `CORS_ORIGINS` is pinned to the deployed frontend origins
   (`https://the-plan.raregazzetto.me` and `https://the-plan-web.nasirdaud2015.workers.dev`). Adding a
   domain requires updating it and redeploying:

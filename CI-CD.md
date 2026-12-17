@@ -101,7 +101,7 @@ so no other repository can authenticate as the deployer.
 
 **Environment variables live on the Cloud Run service, not in the workflow.** The deploy passes no
 `--set-env-vars`, so a redeploy preserves whatever is already configured — including
-`GEMINI_API_KEY`, `GROQ_API_KEY`, `TYPESAFE_API_KEY` and `CORS_ORIGINS`.
+`GEMINI_API_KEY`, `GEMINI_JUDGE_MODEL`, `GROQ_API_KEY`, and `CORS_ORIGINS`.
 
 Firestore uses Application Default Credentials from the metadata server, so no credential file is
 baked into the image or mounted at runtime.
@@ -246,8 +246,10 @@ gcloud run services update the-plan-api --region us-central1 \
 
 ```bash
 gcloud run services update the-plan-api --region us-central1 \
-  --update-env-vars TYPESAFE_API_KEY=...
+  --update-env-vars GEMINI_JUDGE_MODEL=gemini-3.5-flash-lite
 ```
+
+The scoring judge now uses Gemini. `TYPESAFE_API_KEY` is no longer required.
 
 Moving these to Secret Manager is worthwhile hardening and is not done yet.
 

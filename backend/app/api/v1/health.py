@@ -48,9 +48,9 @@ async def get_health() -> HealthResponse:
             if (settings.GROQ_API_KEY or settings.USE_SYNTHETIC_GATEWAYS)
             else "unconfigured"
         ),
-        "typesafe": (
+        "gemini_judge": (
             "healthy"
-            if (settings.TYPESAFE_API_KEY or settings.USE_SYNTHETIC_GATEWAYS)
+            if (settings.GEMINI_API_KEY or settings.USE_SYNTHETIC_GATEWAYS)
             else "unconfigured"
         ),
         "firestore": "healthy" if _firestore_configured(settings) else "unconfigured",
