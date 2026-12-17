@@ -13,7 +13,7 @@ from app.core.errors import (
     AppError,
     FirestoreError,
     GroqSTTError,
-    TypeSafeUnavailableError,
+    ProviderUnavailableError,
     ValidationError,
 )
 from app.frameworks import get_framework_catalog
@@ -195,9 +195,9 @@ async def evaluate_session(
     except AppError:
         raise
     except Exception as exc:
-        logger.exception("TypeSafe AI Jev evaluation error: %s", exc)
-        raise TypeSafeUnavailableError(
-            message=f"TypeSafe AI Jev System One evaluation failed: {exc}",
+        logger.exception("Gemini judge evaluation error: %s", exc)
+        raise ProviderUnavailableError(
+            message=f"Gemini judge evaluation failed: {exc}",
             details=str(exc),
         ) from exc
 

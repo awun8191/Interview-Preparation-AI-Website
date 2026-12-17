@@ -10,6 +10,7 @@ from app.gateways.dependencies import (
 )
 from app.gateways.firestore import FirestoreGateway
 from app.gateways.gemini import GeminiGateway
+from app.gateways.gemini_jev import GeminiJevGateway
 from app.gateways.groq import GroqGateway
 from app.gateways.protocols import (
     FirestoreGatewayProtocol,
@@ -23,13 +24,13 @@ from app.gateways.synthetic import (
     SyntheticGroqGateway,
     SyntheticJevGateway,
 )
-from app.gateways.typesafe import TypeSafeGateway
 
 __all__ = [
     "FirestoreGateway",
     "FirestoreGatewayProtocol",
     "GeminiGateway",
     "GeminiGatewayProtocol",
+    "GeminiJevGateway",
     "GroqGateway",
     "GroqGatewayProtocol",
     "JevGatewayProtocol",
@@ -37,7 +38,6 @@ __all__ = [
     "SyntheticGeminiGateway",
     "SyntheticGroqGateway",
     "SyntheticJevGateway",
-    "TypeSafeGateway",
     "get_firestore_gateway",
     "get_firestore_repo",
     "get_gemini_gateway",
