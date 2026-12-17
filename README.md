@@ -13,7 +13,7 @@ clarity/ambiguity assessment** that is reported separately and never affects the
 backend/   FastAPI service (Python 3.13, uv)
   · Gemini Flash      → scenario generation
   · Groq Whisper      → speech-to-text with word timestamps
-  · TypeSafe Jev      → typed rubric evaluation (choice / score / noul primitives)
+  · Gemini judge      → typed rubric evaluation (choice / score / noul primitives)
   · Scoring engine    → deterministic 0–100 composite, badges, coaching tips
   · Firestore         → session and user persistence
 
