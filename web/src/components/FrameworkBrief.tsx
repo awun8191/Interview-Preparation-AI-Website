@@ -8,6 +8,7 @@ import {
 import { FRAMEWORK_SELECTION } from "../data/framework-selection";
 import { FRAMEWORKS, type Framework } from "../lib/types";
 import { useOverlay } from "../lib/useOverlay";
+import { BrandMark } from "./Brand";
 
 function Runs({ runs }: { runs: Run[] }) {
   return (
@@ -184,7 +185,10 @@ export function FrameworkBrief({
               />
             </svg>
           </button>
-          <span className="wordmark">The Plan</span>
+          <span className="wordmark">
+            <BrandMark />
+            The Plan
+          </span>
         </div>
 
         <div className="brief-body">

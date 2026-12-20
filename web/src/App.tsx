@@ -6,6 +6,7 @@ import {
   type CSSProperties,
 } from "react";
 import "./index.css";
+import { BrandMark } from "./components/Brand";
 import { Landing } from "./components/Landing";
 import { PracticeWorkspace } from "./components/PracticeWorkspace";
 import { linkProps, useRoute } from "./lib/router";
@@ -69,17 +70,19 @@ export function App() {
     <div className="app">
       <header className="masthead">
         <a className="wordmark" {...linkProps("/")}>
+          <BrandMark />
           The Plan
         </a>
 
         <div className="masthead-nav">
           <ThemeToggle theme={theme} onToggle={toggle} />
           {route === "/" ? (
-            <a className="btn btn--ghost" {...linkProps("/practice")}>
+            <a className="masthead-link" {...linkProps("/practice")}>
               Start practising
+              <span aria-hidden="true">→</span>
             </a>
           ) : (
-            <a className="btn btn--bare" {...linkProps("/")}>
+            <a className="masthead-link" {...linkProps("/")}>
               Overview
             </a>
           )}
@@ -135,7 +138,10 @@ export function App() {
               />
             </svg>
           </button>
-          <span className="wordmark">The Plan</span>
+          <span className="wordmark">
+            <BrandMark />
+            The Plan
+          </span>
         </div>
 
         <nav className="drawer-nav">
@@ -166,7 +172,7 @@ export function App() {
       )}
 
       <footer className="footer">
-        <span>The Plan — executive communication practice</span>
+        <span>The Plan · Executive communication practice</span>
       </footer>
     </div>
   );

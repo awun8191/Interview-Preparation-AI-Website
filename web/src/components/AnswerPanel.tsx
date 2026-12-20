@@ -3,6 +3,35 @@ import { MAX_RECORD_SECONDS, startRecording, type Recorder } from "../lib/audio"
 
 type Tab = "mic" | "text";
 
+function MicIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+      <rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="M3.2 7.5a4.8 4.8 0 0 0 9.6 0M8 12.3V14.5M5.5 14.5h5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function TextIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+      <path
+        d="M2.5 4h11M2.5 8h11M2.5 12h7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function AnswerPanel({
   speakerRole,
   onSpeakerRole,
@@ -79,6 +108,8 @@ export function AnswerPanel({
   const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
   const ss = String(elapsed % 60).padStart(2, "0");
   const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+  const spokenSeconds = Math.max(1, Math.round((wordCount / 130) * 60));
+  const recordProgress = Math.min(100, (elapsed / MAX_RECORD_SECONDS) * 100);
 
   return (
     <div className="shell">
@@ -90,28 +121,30 @@ export function AnswerPanel({
           </div>
         </div>
 
-        <div className="field field-narrow">
-          <span>Speaking as</span>
-          <input
-            value={speakerRole}
-            onChange={(e) => onSpeakerRole(e.target.value)}
-            placeholder="Professional"
-            maxLength={120}
-          />
-        </div>
+        <div className="answer-controls">
+          <label className="field field-speaker">
+            <span>Speaking as</span>
+            <input
+              value={speakerRole}
+              onChange={(e) => onSpeakerRole(e.target.value)}
+              placeholder="Professional"
+              maxLength={120}
+            />
+          </label>
 
-        <div className="seg" role="tablist" aria-label="Answer mode">
-          <button type="button" role="tab" aria-selected={tab === "mic"} onClick={() => setTab("mic")}>
-            Mic
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "text"}
-            onClick={() => setTab("text")}
-          >
-            Text
-          </button>
+          <div className="field field-mode">
+            <span>Answer mode</span>
+            <div className="seg seg--mode" role="group" aria-label="Answer mode">
+              <button type="button" aria-pressed={tab === "mic"} onClick={() => setTab("mic")}>
+                <MicIcon />
+                Mic
+              </button>
+              <button type="button" aria-pressed={tab === "text"} onClick={() => setTab("text")}>
+                <TextIcon />
+                Text
+              </button>
+            </div>
+          </div>
         </div>
 
         {tab === "mic" ? (
@@ -138,6 +171,12 @@ export function AnswerPanel({
               </span>
             </div>
 
+            {(recording || audioURL) && (
+              <div className="rec-track" aria-hidden="true">
+                <span style={{ width: `${recordProgress}%` }} />
+              </div>
+            )}
+
             {recordError && <p className="field-error">{recordError}</p>}
 
             {audioURL ? (
@@ -157,8 +196,11 @@ export function AnswerPanel({
                 </div>
               </div>
             ) : (
-              <p className="hint" style={{ marginTop: "20px" }}>
-                Record up to three minutes, then submit. No microphone? Switch to text.
+              <p className="hint hint--recorder">
+                Record up to three minutes, then submit. No microphone?{" "}
+                <button type="button" className="link-btn" onClick={() => setTab("text")}>
+                  Switch to text
+                </button>
               </p>
             )}
           </div>
@@ -171,7 +213,9 @@ export function AnswerPanel({
               placeholder="Type your answer exactly as you would say it aloud…"
             />
             <div className="writer-foot">
-              <span className="hint">{wordCount} words</span>
+              <span className="hint">
+                {wordCount} words{wordCount > 0 ? ` · ≈ ${spokenSeconds}s aloud` : ""}
+              </span>
               <button
                 className="btn btn--primary"
                 disabled={submitting || text.trim().length === 0}

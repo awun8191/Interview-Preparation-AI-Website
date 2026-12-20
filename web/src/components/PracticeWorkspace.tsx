@@ -1,8 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnswerPanel } from "./AnswerPanel";
 import { ErrorBanner } from "./ErrorBanner";
 import { FrameworkBrief } from "./FrameworkBrief";
 import { Reveal } from "./Reveal";
+import { RunDock } from "./RunDock";
 import { ScenarioCard } from "./ScenarioCard";
 import { Scorecard } from "./Scorecard";
 import { SetupForm } from "./SetupForm";
@@ -33,6 +34,15 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
   const [briefOpen, setBriefOpen] = useState(false);
   const briefTriggerRef = useRef<HTMLElement | null>(null);
   const railBriefRef = useRef<HTMLButtonElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const roleInputRef = useRef<HTMLInputElement>(null);
+
+  const focusRole = useCallback(() => {
+    const el = roleInputRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "center" });
+  }, []);
 
   const openBriefFrom = useCallback((trigger: HTMLElement | null) => {
     briefTriggerRef.current = trigger;
@@ -123,6 +133,23 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
     [scenario, speakerRole, fail],
   );
 
+  useEffect(() => {
+    if (!error || !errorRef.current) return;
+    errorRef.current.focus({ preventScroll: true });
+    errorRef.current.scrollIntoView({ block: "center" });
+  }, [error]);
+
+  useEffect(() => {
+    if (step === "result") {
+      const el = document.getElementById("scorecard");
+      if (el) {
+        el.scrollIntoView({ block: "start" });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [step]);
+
   const activeFramework = FRAMEWORKS.find((f) => f.id === (scenario?.target_framework ?? framework));
 
   return (
@@ -165,6 +192,7 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
             <Reveal>
               <ErrorBanner
                 error={error}
+                bannerRef={errorRef}
                 onRetry={lastAction ?? undefined}
                 onDismiss={() => {
                   setError(null);
@@ -185,8 +213,7 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
                 onDifficulty={setDifficulty}
                 theme={theme}
                 onTheme={setTheme}
-                loading={generating}
-                onSubmit={handleGenerate}
+                roleInputRef={roleInputRef}
               />
             </Reveal>
           )}
@@ -231,6 +258,20 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
           )}
         </div>
       </main>
+
+      {step === "setup" && (
+        <>
+          <div className="dock-spacer" aria-hidden="true" />
+          <RunDock
+            framework={activeFramework?.name ?? framework}
+            difficulty={difficulty}
+            role={role}
+            generating={generating}
+            onGenerate={handleGenerate}
+            onRequireRole={focusRole}
+          />
+        </>
+      )}
 
       <FrameworkBrief
         framework={scenario?.target_framework ?? framework}

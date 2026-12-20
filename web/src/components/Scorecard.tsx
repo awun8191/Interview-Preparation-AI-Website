@@ -41,21 +41,22 @@ export function Scorecard({
 }) {
   const m = result.delivery_metrics ?? {};
   const figure = (v: unknown): string =>
-    typeof v === "number" ? String(Math.round(v * 10) / 10) : "—";
+    typeof v === "number" ? String(Math.round(v * 10) / 10) : "–";
   const verdict = band(result.score);
+  const meter = Math.max(0, Math.min(1, result.score / 100));
 
   const duration = typeof m.duration_seconds === "number" ? m.duration_seconds : 0;
   const timed = duration > 0;
 
   const metrics: Array<[string, string]> = [
-    ["Words per min", timed ? figure(m.words_per_minute) : "—"],
+    ["Words per min", timed ? figure(m.words_per_minute) : "–"],
     ["Words", figure(m.word_count)],
     ["Fillers", figure(m.filler_count)],
-    ["Pauses", timed ? figure(m.pause_count) : "—"],
+    ["Pauses", timed ? figure(m.pause_count) : "–"],
   ];
 
   return (
-    <div className="shell">
+    <div className="shell" id="scorecard">
       <div className="core">
         <div className="dossier-top">
           <div>
@@ -64,13 +65,16 @@ export function Scorecard({
               <span className="score-figure">{Math.round(result.score)}</span>
               <span className="score-out">/ 100</span>
             </div>
+            <div className="score-meter" aria-hidden="true">
+              <span data-band={verdict.key} style={{ "--p": meter } as CSSProperties} />
+            </div>
             <span className="verdict" data-band={verdict.key}>
               {verdict.label}
             </span>
           </div>
           <div className="dossier-actions">
-            <button className="btn btn--ghost" onClick={onAgain}>
-              Retry
+            <button className="btn btn--primary" onClick={onAgain}>
+              Answer again
               <span className="btn-icon" aria-hidden="true">
                 ↻
               </span>
@@ -87,6 +91,11 @@ export function Scorecard({
         {result.subscores.length > 0 && (
           <>
             <span className="section-label">Dimension ledger</span>
+            <div className="ledger-head" aria-hidden="true">
+              <span>Dimension</span>
+              <span>Weight</span>
+              <span>Score</span>
+            </div>
             <div className="ledger">
               {result.subscores.map((s, i) => {
                 const clarity = s.dimension === "clarity" ? result.clarity : null;
@@ -111,7 +120,7 @@ export function Scorecard({
                       </span>
                     </div>
                     <span className="ledger-weight">
-                      {auxiliary ? "—" : `${Math.round(s.weight * 100)}%`}
+                      {auxiliary ? "–" : `${Math.round(s.weight * 100)}%`}
                     </span>
                     <span className="ledger-score">{Math.round(s.score)}</span>
                     {clarity && (
@@ -170,6 +179,7 @@ export function Scorecard({
           </>
         )}
 
+        <span className="section-label">Delivery</span>
         <div className="metrics">
           {metrics.map(([label, value]) => (
             <div className="metric" key={label}>
@@ -181,7 +191,7 @@ export function Scorecard({
 
         {!timed && (
           <p className="metric-note">
-            Pacing and pause metrics need a recorded answer — a written response carries no timing.
+            Pacing and pause metrics need a recorded answer. A written response carries no timing.
           </p>
         )}
       </div>

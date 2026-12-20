@@ -1,6 +1,7 @@
 import { FRAMEWORKS } from "../lib/types";
 import { linkProps } from "../lib/router";
 import { Reveal } from "./Reveal";
+import { ScoreSlip } from "./ScoreSlip";
 
 const TRACK_NOTES: Record<string, string> = {
   Interviews: "Answer the question that was asked, with evidence.",
@@ -21,14 +22,14 @@ const PROCESS = [
   },
   {
     title: "Read the dossier",
-    body: "A typed rubric scores every dimension against the framework's own criteria — a composite score, a dimension ledger, marks and specific corrections. Under a second, start to finish.",
+    body: "A typed rubric scores every dimension against the framework's own criteria: a composite score, a dimension ledger, marks and specific corrections. Under a second, start to finish.",
   },
 ];
 
 const CLAIMS = [
   { value: "Eleven", label: "Empirically validated communication methodologies" },
   { value: "< 1s", label: "From your last spoken word to a finished scorecard" },
-  { value: "Zero", label: "Invented criteria — every score traces to a rubric" },
+  { value: "Zero", label: "Invented criteria. Every score traces to a rubric." },
 ];
 
 export function Landing() {
@@ -37,11 +38,9 @@ export function Landing() {
   return (
     <>
       <Reveal className="hero">
-        <div>
+        <div className="hero-copy">
           <span className="eyebrow">Executive communication practice</span>
           <h1>Rehearse the room before you walk into it.</h1>
-        </div>
-        <div className="hero-aside">
           <p className="lede">
             The answer you give under pressure is the answer you practised. Eleven methodologies,
             scored against a typed rubric in under a second.
@@ -56,6 +55,9 @@ export function Landing() {
             <span className="hint">No account required.</span>
           </div>
         </div>
+        <div className="hero-art">
+          <ScoreSlip />
+        </div>
       </Reveal>
 
       <Reveal delay={120} className="claims">
@@ -67,27 +69,35 @@ export function Landing() {
         ))}
       </Reveal>
 
-      <Reveal className="section">
-        <div className="section-head">
-          <span className="eyebrow">The library</span>
-          <h2 className="section-title">Eleven ways to say the thing that matters.</h2>
+      <Reveal className="section library">
+        <div className="library-head">
+          <div>
+            <span className="eyebrow">The library</span>
+            <h2 className="section-title">Eleven ways to say the thing that matters.</h2>
+          </div>
           <p className="section-note">Pick a discipline. Pick a framework. Start talking.</p>
         </div>
 
-        <div className="fw-grid fw-grid--display">
-          {tracks.map((track) => (
-            <section className="fw-cat" key={track}>
-              <span className="fw-cat-name">{track}</span>
-              <p className="fw-cat-note">{TRACK_NOTES[track]}</p>
-              <div className="fw-cat-items">
+        <div className="library-index">
+          {tracks.map((track, index) => (
+            <section className="track" key={track}>
+              <div className="track-head">
+                <span className="track-num">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="track-name">{track}</h3>
+                <p className="track-note">{TRACK_NOTES[track]}</p>
+              </div>
+              <div className="track-links">
                 {FRAMEWORKS.filter((f) => f.track === track).map((f) => (
                   <a
                     key={f.id}
-                    className="fw-item"
+                    className="track-link"
                     {...linkProps(`/practice?framework=${f.id}`)}
                   >
-                    <span className="fw-item-name">{f.name}</span>
-                    <span className="fw-item-tag">{f.tagline}</span>
+                    <span className="track-link-name">{f.name}</span>
+                    <span className="track-link-tag">{f.tagline}</span>
+                    <span className="track-link-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </a>
                 ))}
               </div>
@@ -96,31 +106,37 @@ export function Landing() {
         </div>
       </Reveal>
 
-      <Reveal className="section section--split">
-        <div className="section-head">
-          <span className="eyebrow">How it works</span>
-          <h2 className="section-title">Three steps, one scorecard.</h2>
+      <Reveal className="section">
+        <div className="library-head">
+          <div>
+            <span className="eyebrow">How it works</span>
+            <h2 className="section-title">Three steps, one scorecard.</h2>
+          </div>
+          <p className="section-note">A rehearsal takes three minutes. The scorecard takes one.</p>
         </div>
-        <ol className="process">
-          {PROCESS.map((p) => (
-            <li key={p.title}>
-              <div>
-                <span className="process-title">{p.title}</span>
-                <p className="process-body">{p.body}</p>
-              </div>
+        <ol className="process-grid">
+          {PROCESS.map((step, index) => (
+            <li className="process-step" key={step.title}>
+              <span className="process-num">{String(index + 1).padStart(2, "0")}</span>
+              <span className="process-title">{step.title}</span>
+              <p className="process-body">{step.body}</p>
             </li>
           ))}
         </ol>
       </Reveal>
 
       <Reveal className="closing">
+        <span className="eyebrow">Your turn</span>
         <h2>The room is already booked. Are you ready for it?</h2>
-        <a className="btn btn--primary" {...linkProps("/practice")}>
-          Start practising
-          <span className="btn-icon" aria-hidden="true">
-            →
-          </span>
-        </a>
+        <div className="closing-cta">
+          <a className="btn btn--primary" {...linkProps("/practice")}>
+            Start practising
+            <span className="btn-icon" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <span className="hint">No account required.</span>
+        </div>
       </Reveal>
     </>
   );

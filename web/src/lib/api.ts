@@ -50,9 +50,11 @@ async function parseError(res: Response, requestId: string | null): Promise<neve
   let retryable = res.status >= 500;
   let details: unknown = null;
   let rid = requestId ?? res.headers.get("X-Request-ID");
+  let parsed = false;
   try {
     const body = await res.json();
     if (body && typeof body === "object" && "error" in body) {
+      parsed = true;
       const err = (body as { error: { code?: string; message?: string; retryable?: boolean; details?: unknown }; request_id?: string }).error;
       if (err?.code) code = String(err.code);
       if (err?.message) message = String(err.message);
@@ -63,20 +65,43 @@ async function parseError(res: Response, requestId: string | null): Promise<neve
   } catch {
     // fall through with defaults
   }
+  if (!parsed && res.status >= 500) {
+    message = "The practice service is busy right now. Try again in a moment.";
+  }
   throw new ApiError(code, message, retryable, rid, details);
 }
 
 async function fetchJson<T>(path: string, init: RequestInit, requestId: string): Promise<{ data: T; requestId: string | null }> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    ...init,
-    headers: {
-      "X-Request-ID": requestId,
-      ...(init.headers ?? {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${apiBase()}${path}`, {
+      ...init,
+      headers: {
+        "X-Request-ID": requestId,
+        ...(init.headers ?? {}),
+      },
+    });
+  } catch {
+    throw new ApiError(
+      "NETWORK_ERROR",
+      "We cannot reach the practice service. Check your connection and try again.",
+      true,
+      requestId,
+    );
+  }
   const rid = res.headers.get("X-Request-ID") ?? requestId;
   if (!res.ok) await parseError(res, rid);
-  const data = (await res.json()) as T;
+  let data: T;
+  try {
+    data = (await res.json()) as T;
+  } catch {
+    throw new ApiError(
+      "BAD_RESPONSE",
+      "The practice service sent an unreadable response. Try again in a moment.",
+      true,
+      rid,
+    );
+  }
   return { data, requestId: rid };
 }
 

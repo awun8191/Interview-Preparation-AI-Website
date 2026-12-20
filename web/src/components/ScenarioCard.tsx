@@ -31,15 +31,21 @@ export function ScenarioCard({
 
         <p className="context">{scenario.context_background}</p>
 
-        <blockquote className="pullquote">“{scenario.prompt_question}”</blockquote>
+        <div className="question">
+          <span className="smallcaps">The question</span>
+          <blockquote className="pullquote">“{scenario.prompt_question}”</blockquote>
+        </div>
 
         {scenario.key_dimensions_to_test.length > 0 && (
-          <div className="chips">
-            {scenario.key_dimensions_to_test.map((d) => (
-              <span key={d} className="chip">
-                {d}
-              </span>
-            ))}
+          <div className="rubric">
+            <span className="smallcaps">The rubric looks for</span>
+            <div className="chips">
+              {scenario.key_dimensions_to_test.map((d) => (
+                <span key={d} className="chip">
+                  {d}
+                </span>
+              ))}
+            </div>
           </div>
         )}
       </div>
