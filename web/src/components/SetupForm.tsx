@@ -26,7 +26,7 @@ export function SetupForm({
 }) {
   return (
     <div className="shell">
-      <div className="core">
+      <div className="core core--setup">
         <div className="core-head">
           <div>
             <span className="smallcaps">Step one</span>
@@ -36,7 +36,7 @@ export function SetupForm({
 
         <FrameworkPicker value={framework} onChange={onFramework} />
 
-        <div className="fields" style={{ marginTop: "34px" }}>
+        <div className="fields fields--setup">
           <label className="field">
             <span>Your role or domain</span>
             <input

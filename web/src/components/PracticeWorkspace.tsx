@@ -127,18 +127,30 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
 
   return (
     <>
-      {step === "setup" && (
+      {step === "setup" ? (
         <Reveal className="page-head">
           <span className="eyebrow">New run</span>
           <h1 className="page-title">Pick a methodology, then make your case.</h1>
+          <p className="page-sub">
+            Choose the approach, set the room and deliver one answer. No account required.
+          </p>
         </Reveal>
+      ) : (
+        <h1 className="sr-only">
+          {step === "answer" ? "Deliver your answer" : "Review your scorecard"}
+        </h1>
       )}
 
-      <main className="stage">
+      <div className="stage">
         <Reveal className="rail" delay={40}>
           <ol className="steps">
             {STEPS.map((s) => (
-              <li key={s.id} className="step" data-active={s.id === step}>
+              <li
+                key={s.id}
+                className="step"
+                data-active={s.id === step}
+                aria-current={s.id === step ? "step" : undefined}
+              >
                 <span className="step-num">{s.n}</span>
                 <span className="step-label">{s.label}</span>
               </li>
@@ -230,7 +242,7 @@ export function PracticeWorkspace({ initialFramework }: { initialFramework?: Fra
             </Reveal>
           )}
         </div>
-      </main>
+      </div>
 
       <FrameworkBrief
         framework={scenario?.target_framework ?? framework}

@@ -20,6 +20,8 @@ bun start
 
 This project was created using `bun init` in bun v1.4.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
 
+The Lamplight visual system, theme roles and local run notes are in [LAMPLIGHT.md](./LAMPLIGHT.md).
+
 ## Deployment
 
 Deployed as a static SPA on Cloudflare Workers (static assets) via Wrangler. Config: `wrangler.jsonc`.

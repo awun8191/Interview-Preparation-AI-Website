@@ -138,10 +138,10 @@ export function FrameworkBrief({
   onClose: () => void;
   triggerRef: RefObject<HTMLElement | null>;
 }) {
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const { trapFocus } = useOverlay<HTMLElement>({
+  const { trapFocus } = useOverlay<HTMLDivElement>({
     open,
     onClose,
     panelRef,
@@ -156,7 +156,7 @@ export function FrameworkBrief({
   return (
     <>
       <div className="brief-backdrop" data-open={open} onClick={onClose} aria-hidden="true" />
-      <aside
+      <div
         className="brief"
         data-open={open}
         inert={!open}
@@ -187,7 +187,7 @@ export function FrameworkBrief({
           <span className="wordmark">The Plan</span>
         </div>
 
-        <div className="brief-body">
+        <div className="brief-body" tabIndex={0}>
           <span className="eyebrow">{meta?.track}</span>
           <h2 className="brief-title" id="brief-title">
             {meta?.name}
@@ -225,7 +225,7 @@ export function FrameworkBrief({
             {selection.pairsWith && <p className="brief-pairs">{selection.pairsWith}</p>}
           </section>
         </div>
-      </aside>
+      </div>
     </>
   );
 }

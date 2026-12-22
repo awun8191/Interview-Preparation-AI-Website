@@ -55,14 +55,22 @@ export function Scorecard({
   ];
 
   return (
-    <div className="shell">
-      <div className="core">
+    <div className="shell shell--paper scorecard-shell">
+      <div className="core core--paper scorecard-core">
         <div className="dossier-top">
           <div>
-            <span className="smallcaps">Evaluation · {result.framework}</span>
-            <div className="score-block">
-              <span className="score-figure">{Math.round(result.score)}</span>
-              <span className="score-out">/ 100</span>
+            <span className="eyebrow eyebrow--paper">Evaluation · {result.framework}</span>
+            <div
+              className="score-block"
+              role="img"
+              aria-label={`Overall score: ${Math.round(result.score)} out of 100`}
+            >
+              <span className="score-figure" aria-hidden="true">
+                {Math.round(result.score)}
+              </span>
+              <span className="score-out" aria-hidden="true">
+                / 100
+              </span>
             </div>
             <span className="verdict" data-band={verdict.key}>
               {verdict.label}
@@ -88,6 +96,11 @@ export function Scorecard({
           <>
             <span className="section-label">Dimension ledger</span>
             <div className="ledger">
+              <div className="ledger-head" aria-hidden="true">
+                <span>Dimension</span>
+                <span>Weight</span>
+                <span>Score</span>
+              </div>
               {result.subscores.map((s, i) => {
                 const clarity = s.dimension === "clarity" ? result.clarity : null;
                 const auxiliary = s.weight <= 0;
@@ -99,7 +112,7 @@ export function Scorecard({
                   >
                     <div className="ledger-dim">
                       <span className="ledger-name">{s.dimension}</span>
-                      <span className="ledger-bar">
+                      <span className="ledger-bar" aria-hidden="true">
                         <i
                           style={
                             {
@@ -141,7 +154,7 @@ export function Scorecard({
 
         {result.badges.length > 0 && (
           <>
-            <span className="section-label">Marks</span>
+            <span className="section-label">Rubric marks</span>
             <div className="seals">
               {result.badges.map((b) => (
                 <div className="seal" key={b.id} data-kind={b.kind}>

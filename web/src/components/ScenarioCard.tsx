@@ -10,8 +10,8 @@ export function ScenarioCard({
   regenerating: boolean;
 }) {
   return (
-    <div className="shell">
-      <div className="core">
+    <div className="shell shell--paper">
+      <div className="core core--paper">
         <div className="core-head">
           <div>
             <div className="scenario-meta">
@@ -34,12 +34,15 @@ export function ScenarioCard({
         <blockquote className="pullquote">“{scenario.prompt_question}”</blockquote>
 
         {scenario.key_dimensions_to_test.length > 0 && (
-          <div className="chips">
-            {scenario.key_dimensions_to_test.map((d) => (
-              <span key={d} className="chip">
-                {d}
-              </span>
-            ))}
+          <div className="scenario-focus">
+            <span className="scenario-focus-label">What the rubric listens for</span>
+            <div className="chips">
+              {scenario.key_dimensions_to_test.map((d) => (
+                <span key={d} className="chip">
+                  {d}
+                </span>
+              ))}
+            </div>
           </div>
         )}
       </div>

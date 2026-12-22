@@ -86,11 +86,13 @@ export function AnswerPanel({
         <div className="core-head">
           <div>
             <span className="smallcaps">Step two</span>
-            <h2 className="core-title">Deliver your answer</h2>
+            <h2 className="core-title" id="answer-title">
+              Deliver your answer
+            </h2>
           </div>
         </div>
 
-        <div className="field field-narrow">
+        <label className="field field-narrow">
           <span>Speaking as</span>
           <input
             value={speakerRole}
@@ -98,24 +100,51 @@ export function AnswerPanel({
             placeholder="Professional"
             maxLength={120}
           />
-        </div>
+        </label>
 
         <div className="seg" role="tablist" aria-label="Answer mode">
-          <button type="button" role="tab" aria-selected={tab === "mic"} onClick={() => setTab("mic")}>
-            Mic
+          <button
+            type="button"
+            role="tab"
+            id="answer-tab-mic"
+            aria-controls="answer-panel-mic"
+            aria-selected={tab === "mic"}
+            tabIndex={tab === "mic" ? 0 : -1}
+            onClick={() => setTab("mic")}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                const next: Tab = tab === "mic" ? "text" : "mic";
+                setTab(next);
+                document.getElementById(`answer-tab-${next}`)?.focus();
+              }
+            }}
+          >
+            Microphone
           </button>
           <button
             type="button"
             role="tab"
+            id="answer-tab-text"
+            aria-controls="answer-panel-text"
             aria-selected={tab === "text"}
+            tabIndex={tab === "text" ? 0 : -1}
             onClick={() => setTab("text")}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                const next: Tab = tab === "mic" ? "text" : "mic";
+                setTab(next);
+                document.getElementById(`answer-tab-${next}`)?.focus();
+              }
+            }}
           >
             Text
           </button>
         </div>
 
         {tab === "mic" ? (
-          <div>
+          <div role="tabpanel" id="answer-panel-mic" aria-labelledby="answer-tab-mic">
             <div className="recorder">
               {!recording ? (
                 <button className="btn btn--record" onClick={handleRecord} disabled={submitting}>
@@ -142,7 +171,7 @@ export function AnswerPanel({
 
             {audioURL ? (
               <div className="playback">
-                <audio controls src={audioURL} />
+                <audio controls src={audioURL} aria-label="Recorded answer playback" />
                 <div>
                   <button
                     className="btn btn--primary"
@@ -157,21 +186,27 @@ export function AnswerPanel({
                 </div>
               </div>
             ) : (
-              <p className="hint" style={{ marginTop: "20px" }}>
-                Record up to three minutes, then submit. No microphone? Switch to text.
+              <p className="hint hint--recorder">
+                Record up to three minutes, then submit. No microphone? Choose Text above.
               </p>
             )}
           </div>
         ) : (
-          <div>
+          <div role="tabpanel" id="answer-panel-text" aria-labelledby="answer-tab-text">
+            <label className="sr-only" htmlFor="answer-writer">
+              Your answer
+            </label>
             <textarea
+              id="answer-writer"
               className="writer"
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Type your answer exactly as you would say it aloud…"
             />
             <div className="writer-foot">
-              <span className="hint">{wordCount} words</span>
+              <span className="hint" aria-live="polite">
+                {wordCount} {wordCount === 1 ? "word" : "words"}
+              </span>
               <button
                 className="btn btn--primary"
                 disabled={submitting || text.trim().length === 0}
