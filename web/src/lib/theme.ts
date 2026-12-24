@@ -4,10 +4,6 @@ export type Theme = "light" | "dark";
 
 const KEY = "theplan.theme";
 
-function systemTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 function storedTheme(): Theme {
   try {
     const value = localStorage.getItem(KEY);
@@ -15,7 +11,7 @@ function storedTheme(): Theme {
   } catch {
     /* storage unavailable */
   }
-  return systemTheme();
+  return "dark";
 }
 
 export function useTheme() {

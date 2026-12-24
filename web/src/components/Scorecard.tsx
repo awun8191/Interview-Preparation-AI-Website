@@ -41,28 +41,36 @@ export function Scorecard({
 }) {
   const m = result.delivery_metrics ?? {};
   const figure = (v: unknown): string =>
-    typeof v === "number" ? String(Math.round(v * 10) / 10) : "—";
+    typeof v === "number" ? String(Math.round(v * 10) / 10) : "–";
   const verdict = band(result.score);
 
   const duration = typeof m.duration_seconds === "number" ? m.duration_seconds : 0;
   const timed = duration > 0;
 
   const metrics: Array<[string, string]> = [
-    ["Words per min", timed ? figure(m.words_per_minute) : "—"],
+    ["Words per min", timed ? figure(m.words_per_minute) : "–"],
     ["Words", figure(m.word_count)],
     ["Fillers", figure(m.filler_count)],
-    ["Pauses", timed ? figure(m.pause_count) : "—"],
+    ["Pauses", timed ? figure(m.pause_count) : "–"],
   ];
 
   return (
-    <div className="shell">
-      <div className="core">
+    <div className="shell shell--paper scorecard-shell" id="scorecard">
+      <div className="core core--paper scorecard-core">
         <div className="dossier-top">
           <div>
-            <span className="smallcaps">Evaluation · {result.framework}</span>
-            <div className="score-block">
-              <span className="score-figure">{Math.round(result.score)}</span>
-              <span className="score-out">/ 100</span>
+            <span className="eyebrow eyebrow--paper">Evaluation · {result.framework}</span>
+            <div
+              className="score-block"
+              role="img"
+              aria-label={`Overall score: ${Math.round(result.score)} out of 100`}
+            >
+              <span className="score-figure" aria-hidden="true">
+                {Math.round(result.score)}
+              </span>
+              <span className="score-out" aria-hidden="true">
+                / 100
+              </span>
             </div>
             <span className="verdict" data-band={verdict.key}>
               {verdict.label}
@@ -88,6 +96,11 @@ export function Scorecard({
           <>
             <span className="section-label">Dimension ledger</span>
             <div className="ledger">
+              <div className="ledger-head" aria-hidden="true">
+                <span>Dimension</span>
+                <span>Weight</span>
+                <span>Score</span>
+              </div>
               {result.subscores.map((s, i) => {
                 const clarity = s.dimension === "clarity" ? result.clarity : null;
                 const auxiliary = s.weight <= 0;
@@ -99,7 +112,7 @@ export function Scorecard({
                   >
                     <div className="ledger-dim">
                       <span className="ledger-name">{s.dimension}</span>
-                      <span className="ledger-bar">
+                      <span className="ledger-bar" aria-hidden="true">
                         <i
                           style={
                             {
@@ -111,7 +124,7 @@ export function Scorecard({
                       </span>
                     </div>
                     <span className="ledger-weight">
-                      {auxiliary ? "—" : `${Math.round(s.weight * 100)}%`}
+                      {auxiliary ? "–" : `${Math.round(s.weight * 100)}%`}
                     </span>
                     <span className="ledger-score">{Math.round(s.score)}</span>
                     {clarity && (
@@ -141,7 +154,7 @@ export function Scorecard({
 
         {result.badges.length > 0 && (
           <>
-            <span className="section-label">Marks</span>
+            <span className="section-label">Rubric marks</span>
             <div className="seals">
               {result.badges.map((b) => (
                 <div className="seal" key={b.id} data-kind={b.kind}>
@@ -181,7 +194,7 @@ export function Scorecard({
 
         {!timed && (
           <p className="metric-note">
-            Pacing and pause metrics need a recorded answer — a written response carries no timing.
+            Pacing and pause metrics need a recorded answer. A written response carries no timing.
           </p>
         )}
       </div>

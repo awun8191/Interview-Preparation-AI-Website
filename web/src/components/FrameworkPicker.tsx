@@ -12,7 +12,7 @@ export function FrameworkPicker({
     <div className="fw-grid">
       {tracks.map((track) => (
         <section className="fw-cat" key={track}>
-          <span className="fw-cat-name">{track}</span>
+          <h3 className="fw-cat-name">{track}</h3>
           <div className="fw-cat-items">
             {FRAMEWORKS.filter((f) => f.track === track).map((f) => (
               <button
@@ -22,7 +22,12 @@ export function FrameworkPicker({
                 aria-pressed={value === f.id}
                 onClick={(event) => onChange(f.id, event.currentTarget)}
               >
-                <span className="fw-item-name">{f.name}</span>
+                <span className="fw-item-top">
+                  <span className="fw-item-name">{f.name}</span>
+                  <span className="fw-item-state">
+                    {value === f.id ? "Selected · open brief" : "Read brief"}
+                  </span>
+                </span>
                 <span className="fw-item-tag">{f.tagline}</span>
               </button>
             ))}

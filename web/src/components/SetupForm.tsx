@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import type { Difficulty, Framework } from "../lib/types";
 import { FrameworkPicker } from "./FrameworkPicker";
 
@@ -10,8 +11,7 @@ export function SetupForm({
   onDifficulty,
   theme,
   onTheme,
-  loading,
-  onSubmit,
+  roleInputRef,
 }: {
   framework: Framework;
   onFramework: (f: Framework, trigger: HTMLElement) => void;
@@ -21,12 +21,11 @@ export function SetupForm({
   onDifficulty: (d: Difficulty) => void;
   theme: string;
   onTheme: (v: string) => void;
-  loading: boolean;
-  onSubmit: () => void;
+  roleInputRef?: RefObject<HTMLInputElement | null>;
 }) {
   return (
     <div className="shell">
-      <div className="core">
+      <div className="core core--setup">
         <div className="core-head">
           <div>
             <span className="smallcaps">Step one</span>
@@ -36,14 +35,22 @@ export function SetupForm({
 
         <FrameworkPicker value={framework} onChange={onFramework} />
 
-        <div className="fields" style={{ marginTop: "34px" }}>
+        <div className="fields fields--setup">
           <label className="field">
-            <span>Your role or domain</span>
+            <span>
+              Your role or domain
+              <span className="field-req" aria-hidden="true">
+                *
+              </span>
+            </span>
             <input
+              ref={roleInputRef}
               value={role}
               onChange={(e) => onRole(e.target.value)}
-              placeholder="Staff Backend Engineer"
+              placeholder="e.g. Backend Engineer"
               maxLength={120}
+              required
+              aria-required="true"
             />
           </label>
           <label className="field">
@@ -55,27 +62,14 @@ export function SetupForm({
             </select>
           </label>
           <label className="field">
-            <span>Focus theme — optional</span>
+            <span>Focus theme (optional)</span>
             <input
               value={theme}
               onChange={(e) => onTheme(e.target.value)}
-              placeholder="Production Outage"
+              placeholder="e.g. Production outage"
               maxLength={160}
             />
           </label>
-        </div>
-
-        <div className="field-action">
-          <button
-            className="btn btn--primary"
-            onClick={onSubmit}
-            disabled={loading || role.trim().length < 2}
-          >
-            {loading ? "Composing scenario" : "Generate scenario"}
-            <span className="btn-icon" aria-hidden="true">
-              →
-            </span>
-          </button>
         </div>
       </div>
     </div>
