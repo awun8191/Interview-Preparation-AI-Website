@@ -41,21 +41,21 @@ export function Scorecard({
 }) {
   const m = result.delivery_metrics ?? {};
   const figure = (v: unknown): string =>
-    typeof v === "number" ? String(Math.round(v * 10) / 10) : "—";
+    typeof v === "number" ? String(Math.round(v * 10) / 10) : "–";
   const verdict = band(result.score);
 
   const duration = typeof m.duration_seconds === "number" ? m.duration_seconds : 0;
   const timed = duration > 0;
 
   const metrics: Array<[string, string]> = [
-    ["Words per min", timed ? figure(m.words_per_minute) : "—"],
+    ["Words per min", timed ? figure(m.words_per_minute) : "–"],
     ["Words", figure(m.word_count)],
     ["Fillers", figure(m.filler_count)],
-    ["Pauses", timed ? figure(m.pause_count) : "—"],
+    ["Pauses", timed ? figure(m.pause_count) : "–"],
   ];
 
   return (
-    <div className="shell shell--paper scorecard-shell">
+    <div className="shell shell--paper scorecard-shell" id="scorecard">
       <div className="core core--paper scorecard-core">
         <div className="dossier-top">
           <div>
@@ -124,7 +124,7 @@ export function Scorecard({
                       </span>
                     </div>
                     <span className="ledger-weight">
-                      {auxiliary ? "—" : `${Math.round(s.weight * 100)}%`}
+                      {auxiliary ? "–" : `${Math.round(s.weight * 100)}%`}
                     </span>
                     <span className="ledger-score">{Math.round(s.score)}</span>
                     {clarity && (
@@ -194,7 +194,7 @@ export function Scorecard({
 
         {!timed && (
           <p className="metric-note">
-            Pacing and pause metrics need a recorded answer — a written response carries no timing.
+            Pacing and pause metrics need a recorded answer. A written response carries no timing.
           </p>
         )}
       </div>

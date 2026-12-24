@@ -21,11 +21,11 @@ export interface FrameworkMeta {
 }
 
 export const FRAMEWORKS: FrameworkMeta[] = [
-  { id: "STAR", name: "STAR", tagline: "Situation, Task, Action, Result — balanced interview stories", track: "Interviews" },
-  { id: "CARL", name: "CARL", tagline: "Context, Action, Result, Learning — executive reflection", track: "Interviews" },
-  { id: "PAR", name: "PAR", tagline: "Problem, Action, Result — 60-second executive brevity", track: "Interviews" },
-  { id: "SCQA", name: "SCQA", tagline: "Situation, Complication, Question, Answer — BLUF structuring", track: "Executive" },
-  { id: "SBI", name: "SBI", tagline: "Situation, Behavior, Impact — camera-clear feedback", track: "Executive" },
+  { id: "STAR", name: "STAR", tagline: "Situation, Task, Action, Result: balanced interview stories", track: "Interviews" },
+  { id: "CARL", name: "CARL", tagline: "Context, Action, Result, Learning: executive reflection", track: "Interviews" },
+  { id: "PAR", name: "PAR", tagline: "Problem, Action, Result: 60-second executive brevity", track: "Interviews" },
+  { id: "SCQA", name: "SCQA", tagline: "Situation, Complication, Question, Answer: BLUF structuring", track: "Executive" },
+  { id: "SBI", name: "SBI", tagline: "Situation, Behavior, Impact: camera-clear feedback", track: "Executive" },
   { id: "RADICAL_CANDOR", name: "Radical Candor", tagline: "Care Personally + Challenge Directly", track: "Executive" },
   { id: "STATE", name: "STATE", tagline: "Facts-first crucial conversations under pressure", track: "Dialogue" },
   { id: "GOTTMAN", name: "Gottman", tagline: "De-escalation and repair, minus the Four Horsemen", track: "Dialogue" },

@@ -1,11 +1,14 @@
+import type { RefObject } from "react";
 import { ApiError } from "../lib/types";
 
 export function ErrorBanner({
   error,
+  bannerRef,
   onRetry,
   onDismiss,
 }: {
   error: Error;
+  bannerRef?: RefObject<HTMLDivElement | null>;
   onRetry?: () => void;
   onDismiss: () => void;
 }) {
@@ -13,7 +16,7 @@ export function ErrorBanner({
   const retryable = api?.retryable ?? false;
 
   return (
-    <div className="notice" role="alert">
+    <div className="notice" role="alert" ref={bannerRef} tabIndex={-1}>
       <div>
         <strong>{api ? api.code.replaceAll("_", " ") : "Error"}</strong>
         <p>{error.message}</p>

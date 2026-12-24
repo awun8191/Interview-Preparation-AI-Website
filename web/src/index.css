@@ -111,6 +111,7 @@ html {
   text-rendering: optimizeLegibility;
   background-color: var(--bg);
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -718,6 +719,7 @@ blockquote {
   font-size: clamp(1rem, 1.35vw, 1.1rem);
   line-height: 1.68;
   color: var(--fg-body);
+  text-wrap: balance;
 }
 
 .hero-cta {
@@ -857,6 +859,7 @@ blockquote {
   font-size: 0.84rem;
   line-height: 1.48;
   color: var(--fg-muted);
+  text-wrap: balance;
 }
 
 .section {
@@ -891,6 +894,7 @@ blockquote {
   font-size: 0.94rem;
   line-height: 1.62;
   color: var(--fg-muted);
+  text-wrap: pretty;
 }
 
 /* Framework library and picker */
@@ -946,6 +950,7 @@ blockquote {
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--fg-body);
+  text-wrap: pretty;
 }
 
 .fw-cat-items {
@@ -1036,6 +1041,7 @@ blockquote {
   font-size: 0.8125rem;
   line-height: 1.48;
   color: var(--fg-muted);
+  text-wrap: pretty;
 }
 
 /* Setup picker cards, scoped away from the library links */
@@ -1241,6 +1247,7 @@ blockquote {
   font-size: 0.98rem;
   line-height: 1.62;
   color: var(--fg-muted);
+  text-wrap: pretty;
 }
 
 .stage {
@@ -2883,5 +2890,116 @@ blockquote {
   .ledger-bar i {
     transform: scaleX(var(--p, 0));
     transition: none;
+  }
+}
+
+/* Step-one run dock, required marker, and banner focus */
+
+.run-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 45;
+  width: min(1144px, calc(100% - 56px));
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow:
+    0 18px 46px -26px var(--shadow-soft),
+    inset 0 1px 0 var(--edge-light);
+}
+
+.run-dock-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 12px 10px 20px;
+}
+
+.run-dock-status {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--fg-body);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.run-dock-status[data-ready="true"] {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "wght" 500;
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.run-dock-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.run-dock-action:hover {
+  color: var(--accent-hover);
+}
+
+.run-dock .btn {
+  flex-shrink: 0;
+}
+
+.dock-spacer {
+  height: 96px;
+}
+
+.field-req {
+  margin-left: 4px;
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.notice:focus {
+  outline: none;
+}
+
+.notice:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .run-dock {
+    bottom: 10px;
+    width: calc(100% - 40px);
+  }
+
+  .run-dock-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .run-dock-status,
+  .run-dock-action {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .run-dock .btn {
+    width: 100%;
+  }
+
+  .dock-spacer {
+    height: 132px;
   }
 }

@@ -36,6 +36,8 @@ Rules kept in the CSS:
 
 - Controls use an 11px radius, cards 20px, and sheets 28px. Capsule controls are not used.
 - The header follows the floating bar idea from the website reference, adapted to a 18px river-stone rectangle rather than a pill. It is opaque so text contrast stays stable when it overlaps paper wells.
+- Step one keeps a floating run dock at the bottom of the viewport. It shows the role requirement until the role field is valid, then the selected framework and difficulty. The Generate scenario action stays in view.
+- The role field carries a required marker. Step changes clear the pinned header with a 96px scroll offset. The error banner takes focus and scrolls into view.
 - The scenario prompt, scorecard and framework brief are paper reading wells. Form controls, answer input and chrome sit on raised dark surfaces in Dusk.
 - The lamp glow is a soft radial gradient around the landing hero and the closing call to action. It is static.
 
